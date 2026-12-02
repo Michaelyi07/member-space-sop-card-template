@@ -1,0 +1,7 @@
+# 二进制文件原样存取，禁止换行转换
+*.pdf binary
+*.docx binary
+*.png binary
+*.csv text
+*.md text
+*.py text
