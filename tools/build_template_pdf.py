@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成 #2453 交付物：SOP 卡片模板 PDF 与示范卡 PDF（A4 一页，platypus 标准表格，自动行高折行）。
+"""生成 SOP 卡片模板 PDF 与示范卡 PDF（A4 一页，platypus 标准表格，自动行高折行）。
 
 运行：python tools/build_template_pdf.py （仓库根目录）
 依赖：reportlab >= 4

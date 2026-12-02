@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成 #2453 交付物：引导海报 PDF（A4 横版单页）。
+"""生成引导海报 PDF（A4 横版单页）。
 
 运行：python tools/build_poster.py （仓库根目录）
 依赖：reportlab >= 4
