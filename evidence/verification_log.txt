@@ -1,15 +1,11 @@
 交付验证记录（真实运行，原始输出）
 ============================================================
 生成时间: 2026-12-02 (本机时区 GMT+8)
-环境: Windows-10-10.0.19045-SP0
+环境: Windows 10 (win32)
 Python: 3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]
 pytest: 9.2.0 | pypdf: 7.2.0 | reportlab: 5.1.0 | python-docx: 1.2.0
 
 --- 命令 1: python -m pytest tests/ -v ---
-<home>\.workbuddy\binaries\python\versions\3.13.12\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
-The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
-
-  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
 ============================= test session starts =============================
 platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- <home>\.workbuddy\binaries\python\versions\3.13.12\python.exe
 cachedir: .pytest_cache
@@ -37,11 +33,11 @@ tests/test_acceptance.py::test_ac4b_sample_marked_fictional PASSED       [ 88%]
 tests/test_acceptance.py::test_ac4c_sample_csv_rows_consistent PASSED    [ 94%]
 tests/test_acceptance.py::test_ac4d_no_real_entity_names PASSED          [100%]
 
-============================= 17 passed in 0.59s ==============================
+============================= 17 passed in 0.72s ==============================
 
 --- 命令 2: python docs/verify.py ---
-PASS - AC1a 卡片字段数 >=12 | 实际 19 个字段
-PASS - AC1a2 字段编号含 1..13 完整序列 
+PASS - AC1a 卡片字段数 >=12 | 实际 13 个字段
+PASS - AC1a2 字段编号 1..13 连续 
 PASS - AC1b 示范卡步骤数 <=12 | 实际 6 步
 PASS - AC1b2 每步 action/role/tool/output/time_limit 五要素非空 
 PASS - AC1b3 step_no 连续 1..N 
