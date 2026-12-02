@@ -9,3 +9,4 @@ __pycache__/
 *.pyc
 .pytest_cache/
 evidence/submit_*.py
+evidence/precheck_rounds_*
