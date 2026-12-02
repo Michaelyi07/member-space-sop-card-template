@@ -8,3 +8,4 @@ solution_text.txt
 __pycache__/
 *.pyc
 .pytest_cache/
+evidence/submit_*.py
