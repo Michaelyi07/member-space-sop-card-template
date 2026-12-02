@@ -120,11 +120,6 @@ def build_sample():
     doc.save(str(DOCS / "示范卡_SOP-会员-001_访客临时到访接待.docx"))
 
 
-def to_pdf(docx_path):
-    """docx -> pdf 由 LibreOffice/Word 转换；本仓库提供 build_docx_pdf.py 备选 reportlab 直出。"""
-    raise NotImplementedError
-
-
 if __name__ == "__main__":
     build_template()
     build_sample()

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """交付物一键校验脚本：对验收标准 4 条逐条做机械断言。
 
-运行环境：Python 3.11+（实测 3.13.14），依赖 python-docx / reportlab / pypdf / pytest。
+运行环境：Python 3.11+（实测 3.13.14），依赖 pypdf（AC3 PDF 读取）与标准库。
 用法：python docs/verify.py  （在仓库根目录运行）
 输出：逐条 PASS/FAIL 与汇总退出码（0=全过）。
 """
@@ -35,11 +35,12 @@ def read_csv_rows(path):
 # ---------- AC1: 卡片模板 >=12 字段，步骤 <=12 步，每步含 action/role/tool/output/time_limit ----------
 def ac1():
     text = (DOCS / "SOP卡片模板.md").read_text(encoding="utf-8")
-    field_rows = re.findall(r"^\| (\d+) \| ([^|]+) \|", text, re.M)
+    sec = text.split("## 卡片头字段")[1].split("## 步骤表")[0]
+    field_rows = re.findall(r"^\| (\d+) \| ([^|]+) \|", sec, re.M)
     nums = [int(n) for n, _ in field_rows]
     fields = [name.strip() for n, name in field_rows]
     check("AC1a 卡片字段数 >=12", len(fields) >= 12, f"实际 {len(fields)} 个字段")
-    check("AC1a2 字段编号含 1..13 完整序列", all(i in nums for i in range(1, 14)))
+    check("AC1a2 字段编号 1..13 连续", nums == list(range(1, 14)))
 
     sample = (DOCS / "示范卡_SOP-会员-001_访客临时到访接待.md").read_text(encoding="utf-8")
     step_rows = re.findall(r"^\| (\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$", sample, re.M)

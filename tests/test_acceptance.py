@@ -119,7 +119,10 @@ def test_ac4c_sample_csv_rows_consistent():
 
 
 def test_ac4d_no_real_entity_names():
-    """诚信闸：交付物不得出现真实企业/平台客户名。客户名占位词与真实姓名黑名单。"""
+    """诚信闸：交付物不得出现真实企业/个人信息形态。黑名单=常见真实人名与企业命名形态。"""
     blobs = " ".join(p.read_text(encoding="utf-8") for p in DOCS.glob("*.md"))
-    for bad in ["某某科技有限公司", "张三丰"]:
-        assert bad not in blobs
+    real_name_patterns = ["张伟", "王芳", "李娜", "刘强", "陈明", "张三丰", "某某科技有限公司"]
+    for bad in real_name_patterns:
+        assert bad not in blobs, f"疑似真实实体名: {bad}"
+    # 全部岗位/角色必须是通用职能名（订单范围内岗位），非具体人名
+    assert "前台" in blobs and "会员经理" in blobs
