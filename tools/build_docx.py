@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成 #2453 交付物：SOP 卡片模板与示范卡的 Word 文档（A4 一页）。
+"""生成 SOP 卡片模板与示范卡的 Word 文档（A4 一页）。
 
 运行：python tools/build_docx.py （仓库根目录）
 依赖：python-docx >= 1.1

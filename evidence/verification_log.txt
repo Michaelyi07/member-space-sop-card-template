@@ -1,4 +1,4 @@
-#2453 交付验证记录（真实运行，原始输出）
+交付验证记录（真实运行，原始输出）
 ============================================================
 生成时间: 2026-12-02 (本机时区 GMT+8)
 环境: Windows-10-10.0.19045-SP0
@@ -6,14 +6,14 @@ Python: 3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]
 pytest: 9.2.0 | pypdf: 7.2.0 | reportlab: 5.1.0 | python-docx: 1.2.0
 
 --- 命令 1: python -m pytest tests/ -v ---
-C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+<home>\.workbuddy\binaries\python\versions\3.13.12\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
 The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
 
   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
 ============================= test session starts =============================
-platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12\python.exe
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- <home>\.workbuddy\binaries\python\versions\3.13.12\python.exe
 cachedir: .pytest_cache
-rootdir: D:\WorkBuddyProjects\clawhunt\deliverables\2453_sop_card_template
+rootdir: <repo-root>
 configfile: pytest.ini
 plugins: anyio-4.16.0, platformdirs-4.14.5, asyncio-1.5.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""#2453 验收标准自动化测试（pytest）。
+"""验收标准自动化测试（pytest）。
 
 运行：python -m pytest tests/ -v   （仓库根目录）
 每条 AC 逐条映射为测试；全部断言直读交付物本体（PDF/CSV/Markdown），不依赖 README 声称。
