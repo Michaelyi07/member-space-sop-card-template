@@ -1,0 +1,70 @@
+#2453 交付验证记录（真实运行，原始输出）
+============================================================
+生成时间: 2026-12-02 (本机时区 GMT+8)
+环境: Windows-10-10.0.19045-SP0
+Python: 3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]
+pytest: 9.2.0 | pypdf: 7.2.0 | reportlab: 5.1.0 | python-docx: 1.2.0
+
+--- 命令 1: python -m pytest tests/ -v ---
+C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12\python.exe
+cachedir: .pytest_cache
+rootdir: D:\WorkBuddyProjects\clawhunt\deliverables\2453_sop_card_template
+configfile: pytest.ini
+plugins: anyio-4.16.0, platformdirs-4.14.5, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 17 items
+
+tests/test_acceptance.py::test_ac1a_card_fields_at_least_12 PASSED       [  5%]
+tests/test_acceptance.py::test_ac1a2_card_has_exactly_13_fields PASSED   [ 11%]
+tests/test_acceptance.py::test_ac1a3_step_columns_named_verbatim PASSED  [ 17%]
+tests/test_acceptance.py::test_ac1b_sample_steps_within_12_and_complete PASSED [ 23%]
+tests/test_acceptance.py::test_ac2a_template_csv_header_exact PASSED     [ 29%]
+tests/test_acceptance.py::test_ac2b_comma_cell_still_8_columns_after_reparse PASSED [ 35%]
+tests/test_acceptance.py::test_ac3b_poster_colors[\u9ec4\u8272] PASSED   [ 41%]
+tests/test_acceptance.py::test_ac3b_poster_colors[\u7c89\u8272] PASSED   [ 47%]
+tests/test_acceptance.py::test_ac3b_poster_colors[\u84dd\u8272] PASSED   [ 52%]
+tests/test_acceptance.py::test_ac3b_poster_colors[\u7eff\u8272] PASSED   [ 58%]
+tests/test_acceptance.py::test_ac3c_poster_rules[\u65f6\u95f4\u76d2] PASSED [ 64%]
+tests/test_acceptance.py::test_ac3c_poster_rules[\u4e00\u6b21\u4e00\u4eba\u53d1\u8a00] PASSED [ 70%]
+tests/test_acceptance.py::test_ac3c_poster_rules[\u4e89\u8bae\u95ee\u9898\u653e\u5165\u505c\u8f66\u573a\u6e05\u5355] PASSED [ 76%]
+tests/test_acceptance.py::test_ac4a_sample_card_all_13_fields_nonempty PASSED [ 82%]
+tests/test_acceptance.py::test_ac4b_sample_marked_fictional PASSED       [ 88%]
+tests/test_acceptance.py::test_ac4c_sample_csv_rows_consistent PASSED    [ 94%]
+tests/test_acceptance.py::test_ac4d_no_real_entity_names PASSED          [100%]
+
+============================= 17 passed in 0.59s ==============================
+
+--- 命令 2: python docs/verify.py ---
+PASS - AC1a 卡片字段数 >=12 | 实际 19 个字段
+PASS - AC1a2 字段编号含 1..13 完整序列 
+PASS - AC1b 示范卡步骤数 <=12 | 实际 6 步
+PASS - AC1b2 每步 action/role/tool/output/time_limit 五要素非空 
+PASS - AC1b3 step_no 连续 1..N 
+PASS - AC1b4 五要素列名逐字（action/role/tool/output/time_limit） 
+PASS - AC2a CSV 表头恰 8 列 | 实际 8 列
+PASS - AC2b 表头逐字 sop_code,step_no,action,role,tool,output,time_limit,exception 
+PASS - AC2c 示范 CSV 每行回解析仍 8 列 | 共 6 行示例
+PASS - AC3a 海报恰 1 页 | 实际 1 页
+PASS - AC3a2 海报为 A4 横版（842x595pt ±2） | 841.8898x595.2756pt
+PASS - AC3b 海报含颜色约定「黄色」 
+PASS - AC3b 海报含颜色约定「粉色」 
+PASS - AC3b 海报含颜色约定「蓝色」 
+PASS - AC3b 海报含颜色约定「绿色」 
+PASS - AC3c 海报含工作坊规则「时间盒」 
+PASS - AC3c 海报含工作坊规则「一次一人发言」 
+PASS - AC3c 海报含工作坊规则「争议问题放入停车场清单」 
+PASS - AC4a 示范卡 13 字段全出现 | 13/13
+PASS - AC4b 示范卡字段值全非空 
+PASS - AC4c 示范卡标注虚构 
+PASS - AC4d 编号逐字 SOP-会员-001 
+PASS - AC4e CSV 示例行 >=3 | 实际 6 行
+PASS - AC4f 示例行 sop_code 一致 SOP-会员-001 | {'SOP-会员-001'}
+PASS - AC4g 示例行列集与表头一致（8 列、必填列非空） 
+PASS - AC4h CSV 行数与示范卡步骤数一致 | CSV 6 vs 卡 6
+
+共 26 项断言，通过 26，失败 0
